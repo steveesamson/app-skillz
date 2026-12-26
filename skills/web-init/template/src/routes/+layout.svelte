@@ -2,14 +2,23 @@
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import { resolve } from '$app/paths';
-	import { Offline } from 'svesta';
+	import { Offline, useEvents } from 'svesta';
+	import { TOAST } from '#lib/core/events.ts';
+	import { useSession } from '#lib/core/session.ts';
 	import Toast from '#lib/core/toast.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children, data }: LayoutProps = $props();
 
+	const session = useSession();
+	const toast = useEvents<string>(TOAST);
+
 	const signOut = async () => {
-		await fetch(resolve('/session'), { method: 'DELETE' });
+		const { error } = await session.destroy({ id: data.currentUser?.id });
+		if (error) {
+			toast.error = error;
+			return;
+		}
 		// A full load also drops the socket, which keeps the token it connected with.
 		location.assign(resolve('/'));
 	};

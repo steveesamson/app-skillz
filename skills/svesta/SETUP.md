@@ -25,6 +25,6 @@ useGlobalQueryTransformer((params: Params<unknown>) => {
 
 - With `realTime`, svesta must be 1.3.1 or later: before that, lists lost their filters and paging once the socket connected.
 - Leave out `realTime` if the app needs no live updates.
-- The token must come from state that only the browser fills: on the server this module is shared by every visitor. `web-init/template/src/lib/core/session.svelte.ts` shows one way.
+- The token must come from state that only the browser fills: on the server this module is shared by every visitor. `web-init/template/src/lib/core/session.ts` shows one way, with a store.
 - `bearer`, used in the examples, is `(user) => (headers) => { if (user) headers.authorization = `Bearer ${user.token}`; }`.
 - For an API that isn't appbee, drop the query transformer, and map its reply to `{ data, recordCount }` with `useGlobalResultTransformer`.

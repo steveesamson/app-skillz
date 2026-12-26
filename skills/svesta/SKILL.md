@@ -9,14 +9,14 @@ description: Fetch data and manage client state in SvelteKit with svesta. Use wh
 | --- | --- |
 | Data for the first render | `Transport.instance({ fetch, beforeSend })` in `load` |
 | A list people page, search, save to, delete from, or watch live | `useStore`, seeded from that `load` |
-| One request that isn't a list | `Transport.instance().get / post / put / delete` |
+| One request that isn't a list | `useStore(name).get / post(path, params)` in a component, `Transport.instance({ fetch, beforeSend })` in a `load` or `+server.ts` |
 | A value shared between components, such as a toast | `useEvents` |
 
 Reference: the [svesta repo](https://github.com/steveesamson/svesta). Read `https://raw.githubusercontent.com/steveesamson/svesta/v<installed version>/README.md`, and `src/lib` at the same tag for what it leaves out.
 
 What follows is for svesta 1.3.1 or later with an appbee API, in an app from `web-init`.
 
-First check that `routes/+layout.ts` calls `Transport.configure`. If it doesn't, read [SETUP.md](SETUP.md).
+First check that the app calls `Transport.configure`, in `lib/core/transport.ts` or `routes/+layout.ts`. If it doesn't, read [SETUP.md](SETUP.md).
 
 ## Load on the server
 
