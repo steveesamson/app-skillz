@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@plugin 'daisyui' {
+	themes:
+		light --default,
+		dark --prefersdark;
+}
+/* Generates the classes microkit's components use. */
+@source '../../node_modules/@steveesamson/microkit/dist';

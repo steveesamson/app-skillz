@@ -1,0 +1,35 @@
+{
+	"name": "__APP_NAME__",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": ">=22.12"
+	},
+	"scripts": {
+		"sync": "node scripts/sync-bee.mjs",
+		"dev": "pnpm run sync && NODE_ENV=development tsx watch --env-file=.env src/worker.ts",
+		"build": "pnpm run sync && rimraf dist && tsc -p tsconfig.build.json",
+		"start": "NODE_ENV=production node --env-file-if-exists=.env dist/worker.js",
+		"check": "tsc --noEmit",
+		"lint": "prettier --check . && eslint .",
+		"format": "prettier --write ."
+	},
+	"dependencies": {
+		"appbee": "^2.3.0",
+		"mongodb": "^7.8.0",
+		"redis": "^6.4.0"
+	},
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"@types/express": "^5.0.6",
+		"@types/node": "^22.20.8",
+		"eslint": "^10.17.0",
+		"eslint-config-prettier": "^10.1.8",
+		"prettier": "^3.10.3",
+		"rimraf": "^6.1.6",
+		"tsx": "^4.23.0",
+		"typescript": "~6.0.3",
+		"typescript-eslint": "^8.77.0"
+	}
+}
