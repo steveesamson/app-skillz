@@ -5,7 +5,7 @@ description: Scaffold a new appbee API server with a store, token auth, policies
 
 # server-init
 
-Scaffolds an appbee 2.3 API: `src/app.ts` serves the base folder `src/bee`, mounted on `/bee`, with sign-up and sign-in, a deny-by-default policy and a MongoDB store.
+Scaffolds an appbee 2.5 API: `src/app.ts` serves the base folder `src/bee`, mounted on `/bee`, with sign-up and sign-in, a deny-by-default policy and a MongoDB store.
 
 An app whose `package.json` already lists `appbee` is past this skill: use `bee-module`, `db-migrate`, `bee-plugin` or `bee-job` on it.
 
@@ -25,7 +25,7 @@ node <this skill's folder>/scripts/scaffold.mjs --dir <app folder> --name <packa
 
 It writes nothing if a target file already exists and lists the clashes. Show those to the user rather than removing them.
 
-For a SQL store, now follow [SQL.md](SQL.md).
+For a SQL store, now follow [SQL.md](SQL.md). If each tenant (customer, organisation) needs a database of its own, prove the plain app first (step 4), then follow [TENANTS.md](TENANTS.md).
 
 ### 3. Install and configure
 
@@ -33,7 +33,7 @@ For a SQL store, now follow [SQL.md](SQL.md).
 2. Copy `.env.example` to `.env` and fill in `APP_SECRET` with the output of `openssl rand -hex 32`, piped straight into the file so the secret is never printed.
 3. Check that the database in `.env` is reachable. If there is none, ask the user where theirs is.
 
-The template pins `mongodb` to 7 because appbee 2.3 doesn't accept 8.
+The template pins `mongodb` to 7 because appbee 2.5 doesn't accept 8.
 
 ### 4. Prove it runs
 

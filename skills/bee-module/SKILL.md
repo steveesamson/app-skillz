@@ -103,6 +103,12 @@ For a handler of your own, read [HANDLERS.md](HANDLERS.md).
 
 `config/policy.ts` keys are full paths without `mountRestOn`, and the most specific wins. A route it doesn't list falls to the top-level `'*'`, or is refused if there is none. Add an entry for each route that should be public (`true`) or stricter (a policy's file name in `policies/`; a name with no file stops start-up).
 
+With `useMultiTenant: true`, `true` depends on `identify` in `config/tenants.ts` (appbee 2.5):
+
+- Without it, a request with no token answers 401 even on a `true` route.
+- With it, `true` opens the route to anyone on a tenant's hostname. Adding `identify` to an existing app opens every route already marked `true`, so review them first.
+- Policies and guards check `req.currentUser`, never `req.context.tenant`, which visitors have too.
+
 ### 6. Restart and exercise it
 
 Restart the dev server: `tsx watch` doesn't see new folders, so a new module answers 404 until then. On start appbee rewrites `types/extensions.d.ts`, which is what makes `model.Notes` type-check.

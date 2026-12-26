@@ -16,7 +16,7 @@
 		"format": "prettier --write ."
 	},
 	"dependencies": {
-		"appbee": "^2.3.0",
+		"appbee": "^2.5.0",
 		"mongodb": "^7.8.0",
 		"redis": "^6.4.0"
 	},

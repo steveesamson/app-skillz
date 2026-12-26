@@ -21,7 +21,7 @@ In a project with a worker, work in the server's folder: the worker's copy is ov
 
 Skip this when `package.json` already has a `migrate` script.
 
-1. Migrations need appbee 2.4. If an older one is installed, `pnpm add appbee@^2.4.0` and read the README's "Upgrading from" sections it passes.
+1. This skill is written for appbee 2.5; migrations don't exist before 2.4. If an older one is installed, `pnpm add appbee@^2.5.0` and read the README's "Upgrading from" sections it passes.
 2. On SQL, `pnpm add -D knex@^3`: only for the types, since pnpm keeps appbee's own copy out of reach.
 3. Add the scripts, with the app's own base folder:
 
@@ -104,6 +104,7 @@ If the app already ran in production with these tables, its first migration must
 
 - `another process is migrating this database`: wait for it. Run `unlock --store <name>` only when the user confirms that no run is alive.
 - `... ran on this database, but the file is gone`: restore the file, often one on another branch.
+- `migrations/tenant is ignored`: the app has no `useMultiTenant: true`. Move the files to `migrations/core`, or set it if the app really has a database per tenant. When other folders exist this is only a warning, which the command shows with `APPBEE_LOG_LEVEL=warn`; the files don't run.
 
 ## What to tell the user
 
