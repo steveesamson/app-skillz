@@ -17,7 +17,7 @@ A model with `store: 'core'` belongs to the first, and one with no `store` to th
 
 ## A tenant the command can't find
 
-`list()` and `resolve()` leave out a tenant that isn't registered yet or is suspended. Migrate it from code, by its connection, which always uses `migrations/tenant`:
+`list()` and `resolve()` leave out a tenant that isn't registered yet or is suspended. Migrate it from code, by its connection, which uses `migrations/tenant` in a multi-tenant app:
 
 ```ts
 // in a worker job
@@ -29,6 +29,6 @@ await migrate(env.BASE_DIR, { connection: { type: 'pg', host, user, password, da
 
 It throws when a migration fails. Order matters: a new tenant is created, migrated, then registered; a suspended one is migrated, then activated. That way no request reaches a database that isn't ready.
 
-The first argument is the folder that holds `migrations/`. The worker's sync brings the server's migrations along. From code, `NODE_ENV` must be `development` to read `.ts` files.
+The first argument is the folder that holds `migrations/`. The worker's sync brings the server's migrations along. From code, `NODE_ENV` must be `development` to read `.ts` files. Don't pass `store` or `tenant` with `connection`.
 
 The README's "Migrating by connection" and "Adding tenants without a restart" have complete jobs.

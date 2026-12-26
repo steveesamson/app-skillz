@@ -28,7 +28,7 @@ pnpm dlx skills add steveesamson/app-skillz
 
 Written for and tested with SvelteKit 3, Svelte 5 and:
 
-- [appbee](https://github.com/steveesamson/appbee) 2.3; `db-migrate` needs 2.4
+- [appbee](https://github.com/steveesamson/appbee) 2.5
 - [svesta](https://github.com/steveesamson/svesta) 1.3.1
 - [microkit](https://github.com/steveesamson/microkit) 3.0.2
 - [microform](https://github.com/steveesamson/microform) 2.3
