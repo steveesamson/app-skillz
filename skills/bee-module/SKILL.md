@@ -52,7 +52,7 @@ export default defineModel<typeof schema>({
 - Ids, and fields that hold ids, are `x.objectId()` on MongoDB and `v.number()` on SQL. With `v.string()` on MongoDB, `/notes/:id` matches nothing.
 - A field the server fills must be `v.optional(...)`: the body is validated before `definePreCreate` runs, so a required one always answers 400.
 - Clients can send, read and filter by every field in the schema. Put secrets in `excludes`; step 4 covers fields clients may read but not set.
-- `uniqueKeys` tells appbee which filters return one record. It creates no index and no table: give the user the unique index, or for SQL the `create table`, that the model needs.
+- `uniqueKeys` tells appbee which filters return one record. It creates no index and no table: use `db-migrate` for the unique index, or for SQL the table, that the model needs.
 
 For related records, computed fields or work after a write, read [MODELS.md](MODELS.md).
 
