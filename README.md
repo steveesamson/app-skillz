@@ -10,6 +10,7 @@ Agent skills for building an app with SvelteKit on the client and [appbee](https
 | [server-init](skills/server-init/SKILL.md) | Scaffolds an appbee API: store, token auth, policies |
 | [worker-init](skills/worker-init/SKILL.md) | Scaffolds the worker that runs an appbee server's jobs and crons |
 | [bee-module](skills/bee-module/SKILL.md) | Adds a module: model, controller, policy |
+| [db-migrate](skills/db-migrate/SKILL.md) | Writes and runs a database migration, on SQL or MongoDB |
 | [bee-plugin](skills/bee-plugin/SKILL.md) | Adds a plugin for the server and worker |
 | [bee-job](skills/bee-job/SKILL.md) | Adds a job or cron, and queues it |
 
@@ -27,7 +28,7 @@ pnpm dlx skills add steveesamson/app-skillz
 
 Written for and tested with SvelteKit 3, Svelte 5 and:
 
-- [appbee](https://github.com/steveesamson/appbee) 2.3
+- [appbee](https://github.com/steveesamson/appbee) 2.3; `db-migrate` needs 2.4
 - [svesta](https://github.com/steveesamson/svesta) 1.3.1
 - [microkit](https://github.com/steveesamson/microkit) 3.0.2
 - [microform](https://github.com/steveesamson/microform) 2.3

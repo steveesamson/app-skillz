@@ -7,7 +7,7 @@ description: Scaffold a new appbee API server with a store, token auth, policies
 
 Scaffolds an appbee 2.3 API: `src/app.ts` serves the base folder `src/bee`, mounted on `/bee`, with sign-up and sign-in, a deny-by-default policy and a MongoDB store.
 
-An app whose `package.json` already lists `appbee` is past this skill: use `bee-module`, `bee-plugin` or `bee-job` on it.
+An app whose `package.json` already lists `appbee` is past this skill: use `bee-module`, `db-migrate`, `bee-plugin` or `bee-job` on it.
 
 Reference: the [appbee repo](https://github.com/steveesamson/appbee). Read `https://raw.githubusercontent.com/steveesamson/appbee/v<installed version>/README.md`, and `src/lib` at the same tag for what it leaves out.
 
@@ -55,5 +55,5 @@ Done when every row answers as listed. Stop the dev server and delete the test u
 
 - Every route needs a sign-in unless `src/bee/config/policy.ts` opens it.
 - `ALLOWED_ORIGINS` must list the web app's origin.
-- MongoDB gets no indexes from appbee. Sign-up checks for a taken email first, but two simultaneous sign-ups can both pass, so production needs a unique index on `users.email`.
-- Next: `bee-module` for features, `worker-init` for background work, `web-init` for a client.
+- MongoDB gets no indexes from appbee. Sign-up checks for a taken email first, but two simultaneous sign-ups can both pass, so production needs a unique index on `users.email`: add it with `db-migrate`.
+- Next: `bee-module` for features, `db-migrate` for tables and indexes, `worker-init` for background work, `web-init` for a client.
