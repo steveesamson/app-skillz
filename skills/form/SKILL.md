@@ -7,7 +7,7 @@ description: Build a Svelte 5 form with validation using microkit, or microform 
 
 Use **microkit** (`ukit`): styled fields already wired to validation. Drop to **microform** ([MICROFORM.md](MICROFORM.md)) only where the design needs markup microkit can't draw, or the app doesn't use Tailwind and daisyUI. For one odd field in a microkit form, use the kit's `field` attachment instead.
 
-References, each read at the tag of the installed version (such as `v3.0.2`), from `https://raw.githubusercontent.com/steveesamson/<repo>/<tag>/<path>`:
+References, each read at the tag of the installed version (such as `v3.1.0`), from `https://raw.githubusercontent.com/steveesamson/<repo>/<tag>/<path>`:
 
 - [microkit repo](https://github.com/steveesamson/microkit): `README.md`, and `src/lib/types.ts` for each field's props.
 - [microform repo](https://github.com/steveesamson/microform): `README.md` for validation rules, custom validators and files.
@@ -77,6 +77,11 @@ It owns the fields and hands a record to its parent; the page does the saving. O
 - `{#key}` rebuilds the form when the record changes; `data` is read only once. To also clear it after each create, add a counter to the key and raise it on success.
 - For a record that arrives while the form is showing, call the kit's `reset(record)`.
 - Save with a svesta store (`svesta`). Set `busy` around the save, and keep the user's input when it fails.
+
+microkit also exports what the page needs around a form, imported by name:
+
+- `Toast` (3.1.0 or later) shows the outcome of a save. Render `<Toast {toast} />` once, in the root layout, with `toast` from svesta's `useEvents<string>('toast')`; then any component sets `toast.value` or `toast.error`. `web-init` apps already have it.
+- `Prompt` asks before a delete: `<Prompt title="Delete this note?" yesLabel="Delete" show={!!doomed} onyes={remove} onno={() => (doomed = undefined)}>…</Prompt>`.
 
 For files or a `RichEditor`, `onsubmit` also receives `files`: read [FILES.md](FILES.md).
 

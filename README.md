@@ -30,7 +30,7 @@ Written for and tested with SvelteKit 3, Svelte 5 and:
 
 - [appbee](https://github.com/steveesamson/appbee) 2.5
 - [svesta](https://github.com/steveesamson/svesta) 1.3.1
-- [microkit](https://github.com/steveesamson/microkit) 3.0.2
+- [microkit](https://github.com/steveesamson/microkit) 3.1
 - [microform](https://github.com/steveesamson/microform) 2.3
 
 The skills send the agent to these repos, at the tag of the installed version, for anything they don't cover.

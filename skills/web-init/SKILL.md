@@ -27,7 +27,7 @@ Then, from the app's folder:
 
 ```bash
 node <this skill's folder>/scripts/scaffold.mjs --dir . --name <package-name>
-pnpm add svesta@^1.3.1 @steveesamson/microform@^2.3.2 @steveesamson/microkit@^3.0.2
+pnpm add svesta@^1.3.1 @steveesamson/microform@^2.3.2 @steveesamson/microkit@^3.1.0
 pnpm add -D daisyui@^5.8.0
 cp .env.example .env
 pnpm format
@@ -64,6 +64,7 @@ References: the [svesta](https://github.com/steveesamson/svesta), [microkit](htt
 - **The session ends** on sign-out, when the token expires, and when the browser closes, since the cookie has no `maxAge`. A browser set to reopen its last session can restore the cookie, so `tokenExpiresIn` in the API is the hard limit: shorten it where that matters.
 - **Transport**: `lib/core/transport.ts` holds the settings every request shares: the API as the default context, this app's own routes as `app`, and a query transformer that appbee needs. A `+server.ts` that calls the API imports it too, since the layout may not have loaded.
 - **Requests and shared state in components go through `useStore`**, which sends them over the transport and answers `{ data, error }` instead of throwing. For a route of this app, add `{ transportContext: 'app' }`. A `load` or `+server.ts` uses `Transport.instance({ fetch, beforeSend })`. `$state` is for what only one component needs, such as an open menu.
+- **Toasts**: the root layout draws microkit's `Toast` once. Any component shows one through `useEvents<string>(TOAST)`, from `lib/core/events.ts`: set its `value` for a success or its `error` for a failure.
 - **Features** go in `src/lib/modules/<feature>/`, pages that need a sign-in under `src/routes/(authed)/`.
 
 Next: `svesta` for data, `form` for forms.

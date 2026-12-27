@@ -2,10 +2,10 @@
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import { resolve } from '$app/paths';
+	import { Toast } from '@steveesamson/microkit';
 	import { Offline, useEvents } from 'svesta';
 	import { TOAST } from '#lib/core/events.ts';
 	import { useSession } from '#lib/core/session.ts';
-	import Toast from '#lib/core/toast.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children, data }: LayoutProps = $props();
@@ -28,7 +28,7 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<Toast />
+<Toast {toast} />
 <header class="navbar border-b border-base-300 bg-base-100 px-4">
 	<a class="flex-1 text-lg font-semibold" href={resolve('/')}>__APP_NAME__</a>
 	{#if data.currentUser}
