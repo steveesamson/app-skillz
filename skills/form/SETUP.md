@@ -3,7 +3,7 @@
 Needs Svelte 5.29+, Tailwind 4 and daisyUI 5.
 
 ```bash
-pnpm add @steveesamson/microkit@^3.0.2 @steveesamson/microform@^2.3.2
+pnpm add @steveesamson/microkit@^3.1.0 @steveesamson/microform@^2.3.2
 pnpm add -D daisyui@^5.8.0
 ```
 

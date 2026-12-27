@@ -119,7 +119,7 @@ The socket keeps the token it connected with, so signing in or out needs a full 
 
 ## Events
 
-`useEvents<T>(name)` gives the same `value` and `error` to every component using that name. Keep names in `#lib/core/events.ts`. On the server nothing is shared, so set them in the browser only.
+`useEvents<T>(name)` gives the same `value` and `error` to every component using that name. Keep names in `#lib/core/events.ts`. The `TOAST` event is drawn by microkit's `<Toast {toast} />` in the root layout. On the server nothing is shared, so set them in the browser only.
 
 ## Uploads
 
